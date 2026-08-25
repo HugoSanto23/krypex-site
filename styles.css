@@ -157,11 +157,20 @@ img{ max-width:100%; display:block; }
   text-decoration:none; color:var(--ink);
 }
 
-.brand .dot{
-  width:8px; height:8px; border-radius:50%;
-  background:var(--accent);
-  animation:pulse 2.4s ease-in-out infinite;
-  flex-shrink:0;
+.brand-logo{ height:30px; width:auto; }
+
+/* Brilho subtil no tema escuro para o traço preto do logo não se perder no fundo */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .brand-logo,
+  :root:not([data-theme="light"]) .hero-logo,
+  :root:not([data-theme="light"]) .footer-logo{
+    filter:drop-shadow(0 0 8px rgba(236,243,250,0.35));
+  }
+}
+:root[data-theme="dark"] .brand-logo,
+:root[data-theme="dark"] .hero-logo,
+:root[data-theme="dark"] .footer-logo{
+  filter:drop-shadow(0 0 8px rgba(236,243,250,0.35));
 }
 
 @keyframes pulse{
@@ -250,9 +259,12 @@ img{ max-width:100%; display:block; }
 .hero{ padding:clamp(4.5rem,10vw,7.5rem) 0 clamp(3rem,6vw,5rem); }
 
 .hero h1{
-  font-size:clamp(3.6rem, 13vw, 8.5rem);
-  line-height:0.92; letter-spacing:0.01em;
   margin-bottom:1.1rem;
+}
+
+.hero-logo{
+  width:clamp(260px, 58vw, 760px);
+  height:auto;
 }
 
 .hero-tagline{
@@ -391,6 +403,9 @@ img{ max-width:100%; display:block; }
   font-family:var(--font-mono); font-size:0.75rem; letter-spacing:0.04em;
   color:var(--ink-muted);
 }
+
+.footer-brand{ display:flex; align-items:center; gap:0.4rem; }
+.footer-logo{ height:16px; width:auto; }
 
 /* ---------------------------------------------------------
    11. IDIOMAS — mostra PT ou EN conforme <html data-lang>

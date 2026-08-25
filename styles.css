@@ -157,21 +157,7 @@ img{ max-width:100%; display:block; }
   text-decoration:none; color:var(--ink);
 }
 
-.brand-logo{ height:30px; width:auto; }
-
-/* Brilho subtil no tema escuro para o traço preto do logo não se perder no fundo */
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .brand-logo,
-  :root:not([data-theme="light"]) .hero-logo,
-  :root:not([data-theme="light"]) .footer-logo{
-    filter:drop-shadow(0 0 8px rgba(236,243,250,0.35));
-  }
-}
-:root[data-theme="dark"] .brand-logo,
-:root[data-theme="dark"] .hero-logo,
-:root[data-theme="dark"] .footer-logo{
-  filter:drop-shadow(0 0 8px rgba(236,243,250,0.35));
-}
+.brand-logo{ height:28px; width:auto; }
 
 @keyframes pulse{
   0%,100%{ opacity:1;    transform:scale(1);   }
@@ -258,12 +244,10 @@ img{ max-width:100%; display:block; }
    --------------------------------------------------------- */
 .hero{ padding:clamp(4.5rem,10vw,7.5rem) 0 clamp(3rem,6vw,5rem); }
 
-.hero h1{
-  margin-bottom:1.1rem;
-}
+.hero-brand{ margin-bottom:1.1rem; }
 
-.hero-logo{
-  width:clamp(260px, 58vw, 760px);
+.hero-wordmark{
+  width:clamp(280px, 62vw, 820px);
   height:auto;
 }
 

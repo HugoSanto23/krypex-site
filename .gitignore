@@ -1,0 +1,26 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Dependências (caso venham a existir)
+node_modules/
+
+# Variáveis de ambiente — nunca commitar chaves de API
+.env
+.env.local
+*.local
+
+# Builds
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
